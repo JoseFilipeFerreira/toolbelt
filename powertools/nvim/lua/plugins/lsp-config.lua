@@ -1,46 +1,45 @@
+
 -- luacheck: globals vim
-local lsp = require('lspconfig')
+
 local default_capabilities = require('cmp_nvim_lsp').default_capabilities()
 local au = require('utils.au')
 
 local on_attach = function(client, bufnr) -- luacheck: ignore 212
-        -- local function buf_set_option(...) vim.api.nvim_buf_set_option(bufnr, ...) end
+    -- Mappings
+    local opts = { noremap = true, silent = true, buffer = bufnr }
 
-        -- Mappings
-        local opts = { noremap = true, silent = true, buffer=bufnr }
-        vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
-        vim.keymap.set('n', '<space>f', function() vim.lsp.buf.format { async = true } end, opts)
+    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
+    vim.keymap.set('n', '<space>f', function()
+        vim.lsp.buf.format({ async = true })
+    end, opts)
 
-        au.group('Format', function(g)
-            g.BufWritePre = {
-                '<buffer>',
-                vim.lsp.buf.format
-            }
-        end)
+    au.group('Format', function(g)
+        g.BufWritePre = {
+            '<buffer>',
+            vim.lsp.buf.format
+        }
+    end)
 end
 
-lsp.clangd.setup {
+-- Shared configuration
+local common = {
     on_attach = on_attach,
-    capabilities = default_capabilities
+    capabilities = default_capabilities,
 }
 
-lsp.cmake.setup{
-    on_attach = on_attach,
-    capabilities = default_capabilities
-}
+-- clangd
+vim.lsp.config('clangd', common)
 
-lsp.pyright.setup{
-    on_attach = on_attach,
-    capabilities = default_capabilities
-}
+-- CMake
+vim.lsp.config('cmake', common)
 
--- lsp.fortls.setup{
---     on_attach = on_attach,
---     capabilities = default_capabilities
--- }
+-- Pyright
+vim.lsp.config('pyright', common)
 
-lsp.rust_analyzer.setup {
+-- Rust Analyzer
+vim.lsp.config('rust_analyzer', {
     on_attach = on_attach,
+    capabilities = default_capabilities,
     settings = {
         ["rust-analyzer"] = {
             cargo = {
@@ -54,7 +53,16 @@ lsp.rust_analyzer.setup {
             },
         }
     },
-    capabilities = default_capabilities
-}
+})
 
-vim.cmd [[LspStart]]
+-- Fortran (previously commented out)
+-- vim.lsp.config('fortls', common)
+
+-- Enable language servers
+vim.lsp.enable({
+    'clangd',
+    'cmake',
+    'pyright',
+    'rust_analyzer',
+})
+

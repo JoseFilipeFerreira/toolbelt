@@ -1,6 +1,11 @@
 -- luacheck: globals vim mapx
 vim.g.mapleader=' '
 
+-- Neovim compatibility with older plugins
+if vim.tbl_islist == nil then
+    vim.tbl_islist = vim.islist
+end
+
 require('plugins')
 require("appearance")
 require("behaviour")
