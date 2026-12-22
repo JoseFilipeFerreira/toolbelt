@@ -134,7 +134,7 @@ class MalResult():
         self.url = dic['url']
         self.airing_status = AiringStatus(dic['airing_status'])
 
-        remove = ['!', '.', ':', '"', '?']
+        remove = ['!', '.', ':', '"', '?', ']', '[']
         self.clean_title = self.title.translate({ord(x): '' for x in remove})
         for char in ["☆"]:
             self.clean_title = self.clean_title.replace(char, " ")
