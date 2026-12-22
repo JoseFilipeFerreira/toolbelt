@@ -1,9 +1,12 @@
 aur,essential,cmake-language-server
+aur,essential,neofetch
 aur,essential,shellcheck-bin
+aur,extra,blueberry
 aur,extra,lemonbar-xft-git
 aur,extra,nsxiv
 aur,extra,raw-thumbnailer
 aur,extra,thonkbar-git
+aur,extra,trayer
 aur,extra,web-xdg-open-git
 pacman,essential,base-devel
 pacman,essential,bash-completion
@@ -25,7 +28,6 @@ pacman,essential,jq
 pacman,essential,less
 pacman,essential,man-db
 pacman,essential,man-pages
-pacman,essential,neofetch
 pacman,essential,neovim
 pacman,essential,networkmanager
 pacman,essential,openssh
@@ -46,7 +48,6 @@ pacman,essential,yt-dlp
 pacman,essential,zip
 pacman,extra,acpi
 pacman,extra,alacritty
-pacman,extra,blueberry
 pacman,extra,bluez
 pacman,extra,bluez-utils
 pacman,extra,brightnessctl
@@ -78,7 +79,6 @@ pacman,extra,shotgun
 pacman,extra,socat
 pacman,extra,sxhkd
 pacman,extra,thunar
-pacman,extra,trayer
 pacman,extra,ttf-dejavu-nerd
 pacman,extra,ttf-font-awesome
 pacman,extra,ttf-liberation
