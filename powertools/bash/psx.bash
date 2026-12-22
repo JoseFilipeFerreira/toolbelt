@@ -40,7 +40,7 @@ elif [[ -f /usr/share/git/git-prompt.sh ]]; then
 fi
 
 if hash __git_ps1 &>/dev/null; then
-    PS1_ELEMENTS+=("$(__c "$BLUE" "\$(__git_ps1)")")
+    PS1_ELEMENTS+=("$(__c "$BLUE" " \$(__git_ps1 %s)")")
 fi
 
 PS1=$(
