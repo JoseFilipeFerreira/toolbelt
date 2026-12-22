@@ -6,6 +6,7 @@ import subprocess
 
 films = [
     "Agfa APX 100",
+    "AgfaPhoto Vista 400",
     "Cinestill 400D",
     "Fujifilm C200",
     "Fujifilm Superia Xtra 400",
@@ -67,6 +68,13 @@ cameras = {
         "model": "Diana Mini",
         "lenses": [
             "Lomography 24mm f/8 f/11"
+        ]
+    },
+    "Agfaphoto LeBox Flash": {
+        "make": "Agfaphoto",
+        "model": "LeBox Flash",
+        "lenses": [
+            "Agfaphoto 31mm f/9"
         ]
     }
 
