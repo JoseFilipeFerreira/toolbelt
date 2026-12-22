@@ -6,6 +6,7 @@ is extremely hard and becomes even harder if there are Timezones in the mix.
 This is useful if, for example, photos are taken from different cameras with
 different internal clocks and it is needed to sync them.
 
+Nota: `-P` to keep file modify date
 
 ## Fix EXIF timezones
 
